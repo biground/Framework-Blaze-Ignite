@@ -88,7 +88,16 @@ main 分支为纯框架仓库，Demo 业务代码已分离到独立的 git workt
     - 框架层已有 Logger，**任何模块代码中不得出现 console 调用**
 - 优先组合而非继承
 - 泛型用于类型安全收益明确的场景
-- Commit 遵循 Conventional Commits（commitlint 已配置）
+
+### Git 提交规范
+
+- Commit message 必须使用中文描述清楚“做了什么”，避免 `update`、`fix bug`、`misc` 等模糊表达。
+- 开头必须使用 Conventional Commits 前缀，可带中文 scope，例如：
+    - `feat(行为编排): 新增可恢复 ActionFlow 管理器`
+    - `fix(资源加载): 修复重复释放导致的引用计数错误`
+    - `chore(规则): 补充 Codex 提交信息规范`
+- 常用前缀：`feat` / `fix` / `chore` / `docs` / `refactor` / `test` / `perf`。
+- 一个 commit 只表达一个主要意图；如需说明验证、风险或迁移方式，在 commit body 中继续使用中文补充。
 
 ### 约定
 
@@ -209,3 +218,11 @@ main 分支为纯框架仓库，Demo 业务代码已分离到独立的 git workt
 - **日志输出不能爆炸式增长**：周期性产出（如建筑每秒产金）不应逐条追加日志。应使用「状态面板原地更新」展示当前值，仅在关键事件（购买、升级、成就）时追加日志行。
 - 文字版游戏 UI 要区分「当前状态」（StatusPanel，实时覆写）和「事件历史」（日志区，仅关键事件追加）。
 - HtmlRenderer 应提供「原地更新」能力：对同一 key 的内容做 DOM 替换而非追加。
+
+---
+
+## Codex 补充规则
+
+- Codex 专用工作流补充见 [`.codex/AGENTS.md`](.codex/AGENTS.md)。
+- 该文件只补充 Codex 执行方式，不得覆盖本文件的项目架构、代码规范、培训规则和 Demo 规则。
+- 当用户需求不清晰、范围不明确或存在多种合理实现路径时，必须先使用 brainstorming 与用户澄清，并提出 2-3 种方案及推荐方案；需求清晰后再执行。
