@@ -3,9 +3,9 @@
 ## 基本信息
 
 - 开始日期：2026-03-23
-- 当前日期：2026-04-20
+- 当前日期：2026-05-09
 - 当前周次：Week 5 / 8
-- 总完成度：75%
+- 总完成度：78%
 
 ## 模块开发进度
 
@@ -34,6 +34,7 @@
 | 性能优化（EventManager + ObjectPool）    | ✅ 已完成 | 2026-04-14 | -           | Week 4 Day 6；emit 消除快照拷贝（emitDepth+_removed）；release Set查重 O(1)                                                                     |
 | DebugPanel（调试面板）                      | ✅ 已完成 | 2026-04-20 | -           | Week 5 Day 1；DebugManager + ModuleDataSource + EventDataSource，DataSource 插件化采集 + 分层采集频率 + 容错隔离，69+ 测试 |
 | HotUpdateManager（热更新管理器）            | ✅ 已完成 | 2026-04-20 | -           | Week 5 Day 1（追加）；HotUpdateDefs + HotUpdateManager + SemverComparator，两阶段版本检查 + 差量下载 + MD5 校验 + 回退机制 + Push/Pull 混合通知，36 个测试 |
+| ActionFlowManager（行为流管理器）           | ✅ 已完成 | 2026-05-09 | -           | 追加训练；描述式 FlowDefinition + StepFactory + checkpoint/restore + exclusiveGroup/priority + 9 个内置 Step，20 个单元测试 |
 | CI/CD Pipeline（持续集成流水线）            | ✅ 已完成 | 2026-04-16 | -           | Week 4 Day 8；Jenkins vs GitLab CI 原理教学 + .gitlab-ci.yml 配置（install→lint+test并行→quality_gate门禁）                                                               |
 | 综合 Demo 项目                              | ⬜ 未开始 | -          | -           | Week 7                                                                                                                                                                    |
 | 面试冲刺                                    | ⬜ 未开始 | -          | -           | Week 8                                                                                                                                                                    |
@@ -93,6 +94,7 @@
 - [x] ✅ 时间轮定时器：slot 数组 + tick 前进 + 整数 tick 计数避免浮点漂移 + 多圈 remainingRounds + epsilon 修正 ceil 精度 + advance-first-then-process
 - [x] ✅ DataTable 数据表模式：泛型容器 DataTable\<T extends IDataRow\>、双存储模式（Map 随机查询 / Array 顺序遍历）、indexMap 空间换时间 O(1)、IDataTableParser 策略注入
 - [x] ✅ HotUpdate 热更新模式：两阶段版本检查（轻量版本号 + 完整清单）、MD5 差量计算、IHotUpdateAdapter 策略注入、SemverComparator 可替换、失败重试 + 回退机制、Push 事件 + Pull getter 混合通知
+- [x] ✅ ActionFlow 行为编排模式：描述式 FlowDefinition、StepFactory 扩展、checkpoint/restore、exclusiveGroup/priority 互斥队列、复合 Step 恢复边界
 
 ## 面试题积累
 
@@ -100,8 +102,8 @@
 
 ## 上次会话断点
 
-- 最后操作：Week 5 Day 1 — DebugPanel + HotUpdate 完成，Phase 3 全部模块完成 ✅
-- 下次继续：Phase 4 启动 — 综合 Demo 设计 + 面试冲刺
+- 最后操作：追加训练 — ActionFlowManager 框架通用行为编排模块完成，支持弹窗队列、新手引导流程、跨场景等待和最小断线恢复 ✅
+- 下次继续：Phase 4 启动 — 综合 Demo 设计 + ActionFlow 实战接入 + 面试冲刺
 - 未完成事项：无
-- 当日成就：DebugPanel（DataSource 组合策略、容错、性能优化）+ HotUpdate（两阶段检查、差量下载、回退、Push+Pull 混合通知）双模块完成，Phase 3 收官
-- 更新日期：2026-04-20
+- 当日成就：ActionFlowManager（描述式行为流、StepFactory、checkpoint/restore、exclusiveGroup/priority、Branch/Parallel 复合 Step）完成并补 HTML 验证页
+- 更新日期：2026-05-09

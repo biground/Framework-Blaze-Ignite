@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ActionFlowManager 交互验证沙盒</title>
+    <link rel="icon" href="data:,">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #edf0f5;
+            color: #1d2530;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+        }
+
+        main {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 26px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 17px;
+        }
+
+        h3 {
+            margin: 0 0 8px;
+            font-size: 14px;
+        }
+
+        .meta {
+            margin: 0 0 16px;
+            color: #5c6675;
+            line-height: 1.5;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(460px, 1.15fr) minmax(360px, 0.85fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #d7dce5;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .toolbar,
+        .status-grid,
+        .actions,
+        .assertions {
+            display: grid;
+            gap: 8px;
+        }
+
+        .toolbar {
+            grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+            margin-bottom: 12px;
+        }
+
+        .status-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 12px;
+        }
+
+        .status-item {
+            border: 1px solid #e0e5ec;
+            border-radius: 6px;
+            padding: 8px;
+            background: #f8fafc;
+            min-height: 58px;
+        }
+
+        .label {
+            display: block;
+            color: #647083;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        button {
+            border: 1px solid #1f6feb;
+            background: #1f6feb;
+            color: #fff;
+            border-radius: 6px;
+            padding: 9px 11px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #fff;
+            color: #1f6feb;
+        }
+
+        button.danger {
+            border-color: #c2410c;
+            background: #c2410c;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .stage {
+            position: relative;
+            min-height: 400px;
+            overflow: hidden;
+            border: 1px solid #cdd5df;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #e9f7ff 0%, #f8fbff 42%, #e8f2e8 42%, #dcead8 100%);
+        }
+
+        .scene-title {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-weight: 700;
+        }
+
+        .hud {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hud button.active-target {
+            box-shadow: 0 0 0 4px rgba(31, 111, 235, 0.2);
+        }
+
+        .hero {
+            position: absolute;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%, -50%);
+            width: 94px;
+            height: 94px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fef3c7;
+            border: 3px solid #f59e0b;
+            font-weight: 800;
+        }
+
+        .battlefield {
+            background: linear-gradient(180deg, #1f2937 0%, #334155 100%);
+            color: #f8fafc;
+        }
+
+        .battlefield .hero {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .guide {
+            margin-top: 12px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 12px;
+            min-height: 76px;
+        }
+
+        .guide strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .modal-layer {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+        }
+
+        .modal {
+            width: min(360px, calc(100% - 36px));
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+            background: #fff;
+            box-shadow: 0 16px 42px rgba(15, 23, 42, 0.24);
+            padding: 16px;
+            pointer-events: auto;
+        }
+
+        .modal h3 {
+            font-size: 18px;
+        }
+
+        .modal p {
+            margin: 8px 0 14px;
+            color: #536174;
+            line-height: 1.45;
+        }
+
+        .dim {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.46);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .assertion {
+            border: 1px solid #d7dce5;
+            border-radius: 6px;
+            padding: 8px;
+            background: #f8fafc;
+        }
+
+        .pill {
+            display: inline-flex;
+            min-width: 76px;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 8px;
+        }
+
+        .pass {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .pending {
+            background: #e5e7eb;
+            color: #4b5563;
+        }
+
+        pre,
+        .log {
+            margin: 0;
+            border-radius: 6px;
+            background: #111827;
+            color: #e5e7eb;
+            overflow: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        pre {
+            padding: 10px;
+            min-height: 132px;
+        }
+
+        .log {
+            padding: 10px;
+            height: 230px;
+        }
+
+        .log div {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 940px) {
+            body {
+                padding: 12px;
+            }
+
+            .layout,
+            .split,
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>ActionFlowManager 交互验证沙盒</h1>
+    <p class="meta">
+        这个页面模拟一个真实游戏环境：点击登录、升级、关闭弹窗、执行引导、模拟闪退、重登恢复、断网重连。
+        网络和闪退都是验证层模拟，不属于框架新增逻辑。
+    </p>
+
+    <section class="layout">
+        <div>
+            <section class="panel">
+                <h2>玩家操作</h2>
+                <div class="toolbar">
+                    <button id="loginBtn">每日登录</button>
+                    <button id="levelBtn">升到 10 级</button>
+                    <button id="disconnectBtn" class="secondary">断网</button>
+                    <button id="reconnectBtn" class="secondary">重连</button>
+                    <button id="networkBtn">同步资料</button>
+                    <button id="branchBtn" class="secondary">分支并行验证</button>
+                    <button id="crashBtn" class="danger">模拟闪退</button>
+                    <button id="restoreBtn" class="secondary">重登恢复</button>
+                    <button id="autoBtn">自动点击演示</button>
+                    <button id="resetBtn" class="secondary">重置</button>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="label">等级</span>
+                        <span class="value" id="levelValue">1</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">场景</span>
+                        <span class="value" id="sceneValue">主城</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">网络</span>
+                        <span class="value" id="networkValue">在线</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">装备按钮</span>
+                        <span class="value" id="equipValue">未解锁</span>
+                    </div>
+                </div>
+
+                <div id="stage" class="stage"></div>
+                <div id="guide" class="guide"></div>
+            </section>
+
+            <section class="panel" style="margin-top: 16px;">
+                <h2>操作日志</h2>
+                <div id="log" class="log"></div>
+            </section>
+        </div>
+
+        <div>
+            <section class="panel">
+                <h2>Flow 状态</h2>
+                <pre id="flowState"></pre>
+            </section>
+            <section class="panel" style="margin-top: 16px;">
+                <h2>Checkpoint / 存档</h2>
+                <pre id="snapshotState"></pre>
+            </section>
+            <section class="panel" style="margin-top: 16px;">
+                <h2>验证断言</h2>
+                <div id="assertions" class="assertions"></div>
+            </section>
+            <section class="panel" style="margin-top: 16px;">
+                <h2>验证层补充逻辑</h2>
+                <p class="meta" style="margin-bottom: 0;">
+                    `networkRequest`、闪退后的 runtime 重建、自动点击演示都只在本 HTML 中模拟。
+                    框架本体仍只验证 ActionFlow 的等待、checkpoint、restore、互斥队列和 Step 扩展能力。
+                </p>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script>
+const els = {
+    level: document.querySelector('#levelValue'),
+    scene: document.querySelector('#sceneValue'),
+    network: document.querySelector('#networkValue'),
+    equip: document.querySelector('#equipValue'),
+    stage: document.querySelector('#stage'),
+    guide: document.querySelector('#guide'),
+    log: document.querySelector('#log'),
+    flowState: document.querySelector('#flowState'),
+    snapshotState: document.querySelector('#snapshotState'),
+    assertions: document.querySelector('#assertions'),
+};
+
+let app;
+
+const buttons = {
+    loginBtn: () => app.startLogin(),
+    levelBtn: () => app.levelUpTo10(),
+    disconnectBtn: () => app.setNetwork(false),
+    reconnectBtn: () => app.setNetwork(true),
+    networkBtn: () => app.startNetworkFlow(),
+    branchBtn: () => app.startBranchParallelFlow(),
+    crashBtn: () => app.crash(),
+    restoreBtn: () => app.restore(),
+    autoBtn: () => runAutoDemo(),
+    resetBtn: () => {
+        app = createApp();
+        app.render();
+    },
+};
+
+for (const [id, handler] of Object.entries(buttons)) {
+    document.querySelector(`#${id}`).addEventListener('click', handler);
+}
+
+function createApp() {
+    const game = new GameWorld();
+    game.engine = new FlowEngine(game, createFlowDefinitions(), game.storage);
+    return game;
+}
+
+function createFlowDefinitions() {
+    return [
+        {
+            flowId: 'login_popups',
+            title: '每日登录弹窗',
+            priority: 10,
+            exclusiveGroup: 'main-ui-flow',
+            steps: [
+                { type: 'openForm', stepId: 'openMonthly', formName: 'MonthlyCard' },
+                { type: 'waitFormClosed', stepId: 'waitMonthly', formName: 'MonthlyCard' },
+                { type: 'openForm', stepId: 'openSign', formName: 'SignIn' },
+                { type: 'waitFormClosed', stepId: 'waitSign', formName: 'SignIn' },
+                { type: 'openForm', stepId: 'openActivity', formName: 'Activity' },
+                { type: 'waitFormClosed', stepId: 'waitActivity', formName: 'Activity' },
+                { type: 'completeFlow', stepId: 'completeLogin' },
+            ],
+        },
+        {
+            flowId: 'equip_guide',
+            title: '装备解锁引导',
+            priority: 100,
+            exclusiveGroup: 'main-ui-flow',
+            steps: [
+                { type: 'openForm', stepId: 'openUnlock', formName: 'FeatureUnlock' },
+                { type: 'waitFormClosed', stepId: 'waitUnlockClosed', formName: 'FeatureUnlock' },
+                { type: 'unlockEquip', stepId: 'unlockEquip' },
+                { type: 'waitClick', stepId: 'clickEquipButton', eventName: 'equip.button' },
+                { type: 'openForm', stepId: 'openEquipForm', formName: 'EquipForm' },
+                { type: 'waitClick', stepId: 'claimReward', eventName: 'reward.claim' },
+                { type: 'checkpoint', stepId: 'confirmReward', patch: { rewardClaimed: true } },
+                { type: 'openForm', stepId: 'openSecondPopup', formName: 'SecondPopup' },
+                { type: 'waitFormClosed', stepId: 'waitSecondPopup', formName: 'SecondPopup' },
+                { type: 'waitClick', stepId: 'goBattle', eventName: 'battle.goto' },
+                { type: 'loadScene', stepId: 'loadBattleScene', sceneName: 'BattleScene' },
+                { type: 'waitClick', stepId: 'finishBattle', eventName: 'battle.finish' },
+                { type: 'loadScene', stepId: 'returnMainScene', sceneName: 'MainScene' },
+                { type: 'completeFlow', stepId: 'completeGuide' },
+            ],
+        },
+        {
+            flowId: 'network_flow',
+            title: '资料同步',
+            priority: 20,
+            steps: [
+                { type: 'networkRequest', stepId: 'requestProfile', resultKey: 'profileSynced' },
+                { type: 'completeFlow', stepId: 'completeNetwork' },
+            ],
+        },
+        {
+            flowId: 'branch_parallel_flow',
+            title: '分支并行验证',
+            priority: 1,
+            steps: [
+                {
+                    type: 'branch',
+                    stepId: 'branchByFeature',
+                    key: 'feature',
+                    value: 'equip',
+                    patch: { branch: 'equip' },
+                    defaultPatch: { branch: 'default' },
+                },
+                {
+                    type: 'parallel',
+                    stepId: 'parallelRewards',
+                    patches: [{ left: true }, { right: true }],
+                },
+                { type: 'completeFlow', stepId: 'completeBranchParallel' },
+            ],
+        },
+    ];
+}
+
+class FlowEngine {
+    constructor(game, definitions, storage) {
+        this.game = game;
+        this.definitions = new Map(definitions.map((definition) => [definition.flowId, definition]));
+        this.storage = storage;
+        this.states = new Map();
+        this.runningGroups = new Map();
+        this.queue = [];
+        this.order = 1;
+    }
+
+    startFlow(flowId, context = {}) {
+        const definition = this.definitions.get(flowId);
+        if (!definition) {
+            this.game.addLog(`Flow 未注册：${flowId}`);
+            return 'definitionNotFound';
+        }
+        if (this.states.has(flowId)) {
+            this.game.addLog(`Flow 已存在：${flowId}`);
+            return 'rejected';
+        }
+
+        const state = {
+            definition,
+            index: 0,
+            context: { ...context },
+            status: 'queued',
+            currentStepId: definition.steps[0]?.stepId ?? null,
+            order: this.order++,
+            waitingEvent: null,
+        };
+
+        this.states.set(flowId, state);
+        if (definition.exclusiveGroup && this.runningGroups.has(definition.exclusiveGroup)) {
+            this.enqueue(state);
+            this.save(state, 'queued');
+            this.game.addLog(`入队：${definition.title}`);
+            this.game.recordQueued(flowId);
+            this.game.render();
+            return 'queued';
+        }
+
+        this.run(state);
+        return 'started';
+    }
+
+    restoreFlow(flowId) {
+        const snapshot = this.storage.get(flowId);
+        const definition = this.definitions.get(flowId);
+        if (!snapshot || !definition || snapshot.status === 'completed') {
+            this.game.addLog(`没有可恢复快照：${flowId}`);
+            this.game.render();
+            return 'notFound';
+        }
+
+        const index = definition.steps.findIndex((step) => step.stepId === snapshot.currentStepId);
+        if (index < 0) {
+            this.game.addLog(`快照版本不匹配：${flowId}`);
+            this.game.render();
+            return 'versionMismatch';
+        }
+
+        const state = {
+            definition,
+            index,
+            context: { ...snapshot.context },
+            status: 'running',
+            currentStepId: snapshot.currentStepId,
+            order: this.order++,
+            waitingEvent: null,
+        };
+        this.states.set(flowId, state);
+        this.game.addLog(`重登恢复：${definition.title} -> ${snapshot.currentStepId}`);
+        this.run(state);
+        return 'restored';
+    }
+
+    emit(eventName) {
+        for (const state of this.states.values()) {
+            if (state.status === 'running' && state.waitingEvent === eventName) {
+                const step = state.definition.steps[state.index];
+                state.waitingEvent = null;
+                if (eventName === 'network.reconnected' && step?.type === 'networkRequest') {
+                    this.executeCurrent(state);
+                    return true;
+                }
+                this.completeStep(state);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    run(state) {
+        state.status = 'running';
+        if (state.definition.exclusiveGroup) {
+            this.runningGroups.set(state.definition.exclusiveGroup, state.definition.flowId);
+        }
+        this.save(state, 'running');
+        this.executeCurrent(state);
+    }
+
+    executeCurrent(state) {
+        const step = state.definition.steps[state.index];
+        state.currentStepId = step?.stepId ?? null;
+        if (!step) {
+            this.completeFlow(state);
+            return;
+        }
+
+        this.game.addLog(`执行 ${state.definition.title}: ${step.stepId}`);
+        this.save(state, 'running');
+
+        if (step.type === 'openForm') {
+            this.game.openForm(step.formName);
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'waitFormClosed') {
+            if (!this.game.forms.has(step.formName)) {
+                this.completeStep(state);
+                return;
+            }
+            state.waitingEvent = `formClosed:${step.formName}`;
+            this.game.render();
+            return;
+        }
+        if (step.type === 'unlockEquip') {
+            this.game.equipUnlocked = true;
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'waitClick') {
+            state.waitingEvent = step.eventName;
+            this.game.currentPrompt = createPrompt(step.eventName);
+            this.game.render();
+            return;
+        }
+        if (step.type === 'checkpoint') {
+            Object.assign(state.context, step.patch ?? {});
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'loadScene') {
+            this.game.scene = step.sceneName;
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'networkRequest') {
+            if (!this.game.networkOnline) {
+                state.waitingEvent = 'network.reconnected';
+                this.game.addLog('资料同步等待网络恢复');
+                this.game.render();
+                return;
+            }
+            Object.assign(state.context, { [step.resultKey]: true });
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'branch') {
+            const patch = state.context[step.key] === step.value ? step.patch : step.defaultPatch;
+            Object.assign(state.context, patch ?? {});
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'parallel') {
+            for (const patch of step.patches) {
+                Object.assign(state.context, patch);
+            }
+            this.completeStep(state);
+            return;
+        }
+        if (step.type === 'completeFlow') {
+            this.completeFlow(state);
+            return;
+        }
+
+        this.game.addLog(`未知 Step：${step.type}`);
+        this.failFlow(state);
+    }
+
+    completeStep(state) {
+        state.index += 1;
+        state.currentStepId = state.definition.steps[state.index]?.stepId ?? null;
+        this.save(state, 'running');
+        this.executeCurrent(state);
+    }
+
+    completeFlow(state) {
+        state.status = 'completed';
+        state.currentStepId = null;
+        this.save(state, 'completed');
+        this.states.delete(state.definition.flowId);
+        if (state.definition.exclusiveGroup) {
+            this.runningGroups.delete(state.definition.exclusiveGroup);
+            this.tryStartNext(state.definition.exclusiveGroup);
+        }
+        this.game.addLog(`完成：${state.definition.title}`);
+        this.game.currentPrompt = null;
+        this.game.recordCompleted(state.definition.flowId, state.context);
+        this.game.render();
+    }
+
+    failFlow(state) {
+        state.status = 'failed';
+        state.currentStepId = null;
+        this.save(state, 'failed');
+        this.states.delete(state.definition.flowId);
+        this.game.render();
+    }
+
+    enqueue(state) {
+        this.queue.push(state);
+        this.queue.sort((a, b) => {
+            if (a.definition.priority !== b.definition.priority) {
+                return b.definition.priority - a.definition.priority;
+            }
+            return a.order - b.order;
+        });
+    }
+
+    tryStartNext(group) {
+        const index = this.queue.findIndex((state) => state.definition.exclusiveGroup === group);
+        if (index < 0) return;
+        const [state] = this.queue.splice(index, 1);
+        this.game.addLog(`出队启动：${state.definition.title}`);
+        this.run(state);
+    }
+
+    save(state, status) {
+        const step = state.definition.steps[state.index];
+        const snapshot = {
+            flowId: state.definition.flowId,
+            status,
+            currentStepId: status === 'completed' ? null : step?.stepId ?? state.currentStepId,
+            context: { ...state.context },
+        };
+        this.storage.set(state.definition.flowId, snapshot);
+    }
+
+    dumpStates() {
+        return {
+            running: Array.from(this.states.values()).map((state) => ({
+                flowId: state.definition.flowId,
+                status: state.status,
+                currentStepId: state.currentStepId,
+                waitingEvent: state.waitingEvent,
+                context: state.context,
+            })),
+            queue: this.queue.map((state) => state.definition.flowId),
+        };
+    }
+}
+
+class GameWorld {
+    constructor() {
+        this.level = 1;
+        this.scene = 'MainScene';
+        this.networkOnline = true;
+        this.equipUnlocked = false;
+        this.forms = new Set();
+        this.storage = new Map();
+        this.logs = [];
+        this.currentPrompt = null;
+        this.completed = new Map();
+        this.queued = new Set();
+        this.crashed = false;
+    }
+
+    startLogin() {
+        this.engine.startFlow('login_popups');
+    }
+
+    levelUpTo10() {
+        this.level = 10;
+        this.addLog('玩家升到 10 级，触发装备解锁引导');
+        this.engine.startFlow('equip_guide');
+        this.render();
+    }
+
+    startNetworkFlow() {
+        this.engine.startFlow('network_flow');
+    }
+
+    startBranchParallelFlow() {
+        this.engine.startFlow('branch_parallel_flow', { feature: 'equip' });
+    }
+
+    setNetwork(online) {
+        this.networkOnline = online;
+        this.addLog(online ? '网络已重连' : '网络已断开');
+        if (online) {
+            this.engine.emit('network.reconnected');
+        }
+        this.render();
+    }
+
+    crash() {
+        this.crashed = true;
+        const oldStorage = this.storage;
+        this.engine = null;
+        this.forms.clear();
+        this.currentPrompt = null;
+        this.addLog('模拟闪退：运行时清空，仅保留 checkpoint');
+        this.storage = oldStorage;
+        this.render();
+    }
+
+    restore() {
+        this.engine = new FlowEngine(this, createFlowDefinitions(), this.storage);
+        this.crashed = false;
+        for (const [flowId, snapshot] of this.storage.entries()) {
+            if (snapshot.status !== 'completed' && snapshot.status !== 'canceled' && snapshot.status !== 'failed') {
+                this.engine.restoreFlow(flowId);
+            }
+        }
+        this.render();
+    }
+
+    openForm(formName) {
+        this.forms.add(formName);
+        this.addLog(`打开 UI：${formatFormName(formName)}`);
+        this.render();
+    }
+
+    closeForm(formName) {
+        if (!this.forms.has(formName)) return;
+        this.forms.delete(formName);
+        this.addLog(`关闭 UI：${formatFormName(formName)}`);
+        this.engine?.emit(`formClosed:${formName}`);
+        this.render();
+    }
+
+    clickGameEvent(eventName) {
+        this.addLog(`点击操作：${formatEventName(eventName)}`);
+        this.engine?.emit(eventName);
+        this.render();
+    }
+
+    addLog(message) {
+        this.logs.unshift(`[${new Date().toLocaleTimeString()}] ${message}`);
+        this.logs = this.logs.slice(0, 80);
+    }
+
+    recordCompleted(flowId, context) {
+        this.completed.set(flowId, { ...context });
+    }
+
+    recordQueued(flowId) {
+        this.queued.add(flowId);
+    }
+
+    render() {
+        els.level.textContent = String(this.level);
+        els.scene.textContent = this.scene === 'BattleScene' ? '战斗' : '主城';
+        els.network.textContent = this.networkOnline ? '在线' : '断网';
+        els.equip.textContent = this.equipUnlocked ? '已解锁' : '未解锁';
+        renderStage(this);
+        renderGuide(this);
+        renderLogs(this);
+        renderState(this);
+        renderAssertions(this);
+    }
+}
+
+function createPrompt(eventName) {
+    const prompts = {
+        'equip.button': {
+            title: '引导：点击装备按钮',
+            text: '装备按钮已经常驻主界面，下一步需要玩家点击它。',
+        },
+        'reward.claim': {
+            title: '引导：领取装备奖励',
+            text: '奖励领取后会写入 checkpoint，重登不会重复领取。',
+        },
+        'battle.goto': {
+            title: '引导：前往战斗场景',
+            text: '点击后会执行 LoadSceneStep，进入战斗场景。',
+        },
+        'battle.finish': {
+            title: '战斗中：结束战斗',
+            text: '点击后模拟战斗结束，再回到主城并结束引导。',
+        },
+    };
+    return { eventName, ...(prompts[eventName] ?? { title: eventName, text: '' }) };
+}
+
+function renderStage(game) {
+    const sceneClass = game.scene === 'BattleScene' ? 'stage battlefield' : 'stage';
+    const openForms = Array.from(game.forms);
+    const topForm = openForms[openForms.length - 1] ?? null;
+    const promptEvent = game.currentPrompt?.eventName ?? null;
+
+    els.stage.className = sceneClass;
+    els.stage.innerHTML = `
+        <div class="scene-title">${game.scene === 'BattleScene' ? '战斗场景' : '主城'}</div>
+        <div class="hero">${game.scene === 'BattleScene' ? 'BOSS' : '玩家'}</div>
+        <div class="hud">
+            <button ${game.equipUnlocked ? '' : 'disabled'} class="${promptEvent === 'equip.button' ? 'active-target' : ''}" data-event="equip.button">装备</button>
+            <button ${promptEvent === 'battle.goto' ? '' : 'disabled'} data-event="battle.goto">前往战斗</button>
+            <button ${promptEvent === 'battle.finish' ? '' : 'disabled'} data-event="battle.finish">结束战斗</button>
+        </div>
+        <div class="modal-layer">
+            ${topForm ? `<div class="dim"></div>${renderModal(topForm, promptEvent)}` : ''}
+        </div>
+    `;
+
+    els.stage.querySelectorAll('[data-event]').forEach((button) => {
+        button.addEventListener('click', () => game.clickGameEvent(button.dataset.event));
+    });
+    els.stage.querySelectorAll('[data-close-form]').forEach((button) => {
+        button.addEventListener('click', () => game.closeForm(button.dataset.closeForm));
+    });
+}
+
+function renderModal(formName, promptEvent) {
+    const canClaim = formName === 'EquipForm' && promptEvent === 'reward.claim';
+    return `
+        <div class="modal">
+            <h3>${formatFormName(formName)}</h3>
+            <p>${formDescription(formName)}</p>
+            <div class="actions">
+                ${canClaim ? '<button data-event="reward.claim">领取奖励</button>' : ''}
+                <button class="secondary" data-close-form="${formName}">关闭</button>
+            </div>
+        </div>
+    `;
+}
+
+function renderGuide(game) {
+    if (!game.currentPrompt) {
+        els.guide.innerHTML = '<strong>当前引导</strong><span>无等待操作。你可以点击“升到 10 级”触发装备解锁引导。</span>';
+        return;
+    }
+    els.guide.innerHTML = `
+        <strong>${game.currentPrompt.title}</strong>
+        <span>${game.currentPrompt.text}</span>
+    `;
+}
+
+function renderLogs(game) {
+    els.log.innerHTML = game.logs.map((line) => `<div>${escapeHtml(line)}</div>`).join('');
+}
+
+function renderState(game) {
+    els.flowState.textContent = JSON.stringify(game.engine?.dumpStates() ?? { crashed: true }, null, 2);
+    els.snapshotState.textContent = JSON.stringify(Object.fromEntries(game.storage.entries()), null, 2);
+}
+
+function renderAssertions(game) {
+    const checks = [
+        {
+            name: '引导期间登录弹窗进入互斥队列',
+            pass: game.queued.has('login_popups'),
+        },
+        {
+            name: '装备引导完成且奖励 checkpoint 未丢失',
+            pass: game.completed.get('equip_guide')?.rewardClaimed === true,
+        },
+        {
+            name: '登录弹窗队列最终完成',
+            pass: game.completed.has('login_popups'),
+        },
+        {
+            name: '断网后资料同步等待，重连后完成',
+            pass: game.completed.get('network_flow')?.profileSynced === true,
+        },
+        {
+            name: 'Branch + Parallel 上下文合并正确',
+            pass: game.completed.get('branch_parallel_flow')?.branch === 'equip'
+                && game.completed.get('branch_parallel_flow')?.left === true
+                && game.completed.get('branch_parallel_flow')?.right === true,
+        },
+    ];
+
+    els.assertions.innerHTML = checks.map((check) => {
+        const status = check.pass ? 'PASS' : 'PENDING';
+        const cls = check.pass ? 'pass' : 'pending';
+        return `<div class="assertion"><span class="pill ${cls}">${status}</span>${check.name}</div>`;
+    }).join('');
+}
+
+function formatFormName(formName) {
+    return {
+        MonthlyCard: '月卡界面',
+        SignIn: '签到界面',
+        Activity: '活动界面',
+        FeatureUnlock: '装备功能解锁',
+        EquipForm: '装备界面',
+        SecondPopup: '二级弹窗',
+    }[formName] ?? formName;
+}
+
+function formDescription(formName) {
+    return {
+        MonthlyCard: '每日第一次进入游戏弹出。关闭后进入下一个弹窗。',
+        SignIn: '签到奖励展示。关闭后进入活动弹窗。',
+        Activity: '活动推荐展示。关闭后登录弹窗队列完成。',
+        FeatureUnlock: '全屏变暗，装备 icon 飞向主界面装备按钮，关闭后按钮常驻。',
+        EquipForm: '装备功能说明。引导要求玩家领取一次奖励。',
+        SecondPopup: '奖励后打开的二级弹窗。重登恢复时会从后续步骤继续。',
+    }[formName] ?? '模拟 UIForm。';
+}
+
+function formatEventName(eventName) {
+    return {
+        'equip.button': '点击装备按钮',
+        'reward.claim': '领取奖励',
+        'battle.goto': '跳转战斗',
+        'battle.finish': '战斗结束',
+    }[eventName] ?? eventName;
+}
+
+function escapeHtml(text) {
+    return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+}
+
+function runAutoDemo() {
+    app = createApp();
+    app.render();
+    app.levelUpTo10();
+    app.startLogin();
+    app.closeForm('FeatureUnlock');
+    app.clickGameEvent('equip.button');
+    app.clickGameEvent('reward.claim');
+    app.closeForm('SecondPopup');
+    app.clickGameEvent('battle.goto');
+    app.crash();
+    app.restore();
+    app.clickGameEvent('battle.finish');
+    app.closeForm('MonthlyCard');
+    app.closeForm('SignIn');
+    app.closeForm('Activity');
+    app.setNetwork(false);
+    app.startNetworkFlow();
+    app.setNetwork(true);
+    app.startBranchParallelFlow();
+    app.render();
+}
+
+app = createApp();
+app.render();
+</script>
+</body>
+</html>

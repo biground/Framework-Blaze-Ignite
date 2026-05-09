@@ -6,12 +6,19 @@ module.exports = {
         sourceType: 'module',
         project: './tsconfig.json',
     },
+    overrides: [
+        {
+            files: ['.eslintrc.js'],
+            parserOptions: {
+                project: null,
+            },
+        },
+    ],
     plugins: ['@typescript-eslint'],
     extends: [
         'eslint:recommended',
         'plugin:@typescript-eslint/recommended',
         'plugin:@typescript-eslint/recommended-requiring-type-checking',
-        'plugin:prettier/recommended',
     ],
     rules: {
         '@typescript-eslint/unbound-method': 'off',

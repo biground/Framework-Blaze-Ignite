@@ -19,6 +19,7 @@
 | `IEntityManager.ts`       | EntityManager       | 实体管理       |
 | `ILocalizationManager.ts` | LocalizationManager | 国际化         |
 | `IHotUpdateManager.ts`    | HotUpdateManager    | 热更新         |
+| `IActionFlowManager.ts`   | ActionFlowManager   | 行为流编排     |
 
 ## 设计决策
 
