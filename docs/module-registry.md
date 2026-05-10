@@ -20,7 +20,7 @@ GameEntry（框架入口）
   ├── DataTableManager（依赖 → ResourceManager）
   ├── SceneManager（依赖 → ResourceManager, EventManager）
   ├── UIManager（依赖 → ResourceManager, EventManager, ObjectPool）
-  ├── EntityManager（依赖 → ResourceManager, EventManager, ObjectPool）
+  ├── EntityManager（依赖 → Logger）
   ├── NetworkManager（依赖 → EventManager）
   ├── HotUpdateManager（依赖 → EventManager, Logger）
   ├── LocalizationManager（依赖 → ResourceManager, EventManager）
@@ -39,7 +39,7 @@ GameEntry（框架入口）
 | Procedure       | framework/procedure/      | initialize() / startProcedure() / hasProcedure() / currentProcedure / changeProcedure() / getContext\<T\>(fsm, key)                                                                                                                             | FSM                         | ✅ 已完成 |
 | Resource        | framework/resource/       | setResourceLoader() / loadAsset() / releaseAsset() / releaseByOwner() / preload() / hasAsset() / getAssetRefCount() / getAssetInfo()                                                                                                          | Event, ObjectPool           | ✅ 已完成 |
 | UI              | framework/ui/             | setUIFormFactory() / registerForm() / openForm() / closeForm() / closeAllForms() / getForm() / hasForm()                                                                                                                                      | Resource, Event, ObjectPool | ✅ 已完成 |
-| Entity          | framework/entity/         | showEntity() / hideEntity() / getEntity()                                                                                                                                                                                                     | Resource, Event, ObjectPool | ⬜ 待开发 |
+| Entity          | framework/entity/         | setEntityFactory() / registerGroup() / showEntity() / hideEntity() / hideAllEntities() / getEntitiesByGroup() / hasEntity()                                                                                                                   | Logger                      | ✅ 已完成 |
 | Network         | framework/network/        | createChannel() / destroyChannel() / getChannel() / setHeartbeatHandler() / setEventManager() / Channel: connect() / send() / close()                                                                                                         | Event                       | ✅ 已完成 |
 | Audio           | framework/audio/          | setAudioPlayer() / playMusic() / stopMusic() / pauseMusic() / resumeMusic() / playSound() / stopSound() / stopAllSounds() / set/getMasterVolume() / set/getMusicVolume() / set/getSoundVolume() / setMuted() / isMuted()                      | Resource                    | ✅ 已完成 |
 | Scene           | framework/scene/          | setSceneLoader() / loadScene() / currentScene / isLoading                                                                                                                                                                                     | Event（@todo 事件广播）     | ✅ 已完成 |
@@ -98,6 +98,7 @@ main 分支**不包含** runtime 实现，仅定义 framework 层策略接口（
 | 2026-04-07 | Procedure 模块完成（ProcedureBase + ProcedureManager），13 个测试全绿，94/100                                                                                   | 大圆   |
 | 2026-04-07 | Resource 模块完成（ResourceDefs + IResourceManager + ResourceManager），26 个测试全绿                                                                           | 大圆   |
 | 2026-04-08 | UI 模块完成（UIDefs + UIFormBase + IUIManager + UIManager），31 个测试全绿                                                                                      | 大圆   |
+| 2026-05-09 | 修正 Entity 注册表状态：与源码、接口、README 和训练进度对齐为已完成，并更新 API 与依赖摘要                                                                      | Codex |
 | 2026-04-13 | Audio 模块完成（AudioDefs + IAudioManager + AudioManager），三级音量乘法链 + IAudioPlayer 策略注入，27 个测试全绿，Review 88 分                                 | 大圆   |
 | 2026-04-14 | Scene 模块完成（SceneDefs + ISceneManager + SceneManager），三层加载去重 + ISceneLoader 策略注入，15 个测试全绿，Review 90 分，Phase 2 完成                     | 大圆   |
 | 2026-04-15 | Logger 模块完成（LoggerDefs + Logger），静态 API + ModuleBase 混合方案，priority=0，19 个测试全绿，Review 92 分                                                 | 大圆   |
