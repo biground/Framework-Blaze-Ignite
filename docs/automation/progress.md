@@ -26,7 +26,7 @@
 
 ## 当前待办
 
-- [ ] 选择第一个夜间自动化试运行任务。
+- [x] 选择第一个夜间自动化试运行任务。
 - [ ] 配置 Codex automation 的运行时间和 workspace。
 - [ ] 第一次运行后复核 Codex 的任务选择质量。
 
@@ -42,6 +42,12 @@
 这样可以先验证 Codex 的判断能力，再开放代码修改权限。
 
 ## 运行日志
+
+### 2026-05-11 daily 规划
+
+- 固定分支/工作树契约切换为 `codex/daily/YYYY-MM-DD` 与 `.worktrees/codex-daily-YYYY-MM-DD`。
+- 首个推荐执行任务选择 P0 文档一致性修正：对齐 `docs/module-registry.md` 中 Entity 模块状态与 `training/progress.md`。
+- `Data` 模块仍应保持待开发；不要将 DataTable 完成状态误套到 Data 模块。
 
 ### 2026-05-09 初始化
 
