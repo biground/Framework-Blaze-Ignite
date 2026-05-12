@@ -43,6 +43,17 @@
 
 ## 运行日志
 
+### 2026-05-11 daily 二次规划
+
+- 前次推荐的 Timer JSDoc 与 HotUpdate README `console.*` 示例清理已在当前 daily 分支完成，不再作为下一次任务。
+- 当前剩余 `console.*` 命中主要位于 package README 示例和历史计划文档；不应把规则文档中的禁止性描述误判为待清理代码。
+- 下一次推荐执行 P1 小测试任务：为 `TimerManager` 补充暂停/恢复边界测试，重点覆盖暂停期间 `timeScale` 变化、按 tag 暂停恢复、暂停后移除不触发回调等场景。
+
+### 2026-05-11 daily 后续规划
+
+- Entity 状态一致性已在当前基线完成，不再作为下一次自动化的优先任务。
+- 下一次推荐执行 P0 规范一致性小修：清理 `TimerManager` JSDoc 与 HotUpdate README 示例中的 `console.*` 用法，验证目标文件不再命中 `console.`。
+
 ### 2026-05-11 daily 规划
 
 - 固定分支/工作树契约切换为 `codex/daily/YYYY-MM-DD` 与 `.worktrees/codex-daily-YYYY-MM-DD`。

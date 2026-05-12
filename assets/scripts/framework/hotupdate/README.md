@@ -9,6 +9,7 @@
 ```typescript
 import { HotUpdateManager } from '@framework/hotupdate/HotUpdateManager';
 import { HotUpdateEvents, HotUpdateState } from '@framework/hotupdate/HotUpdateDefs';
+import { Logger } from '@framework/debug/Logger';
 
 // 1. 获取模块引用
 const hotUpdate = GameEntry.getModule<HotUpdateManager>(HotUpdateManager);
@@ -26,7 +27,7 @@ hotUpdate.setConfig({
 
 // 4. 监听事件（Push 模式）
 eventManager.on(HotUpdateEvents.STATE_CHANGED, (data) => {
-    console.log('状态: ' + data.previousState + ' → ' + data.currentState);
+    Logger.info('HotUpdateManager', '状态: ' + data.previousState + ' → ' + data.currentState);
 });
 
 // 5. 执行更新流程

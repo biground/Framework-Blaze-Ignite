@@ -16,7 +16,7 @@ import { ITimerManager } from '../interfaces/ITimerManager';
  * ```typescript
  * const timerMgr = GameEntry.getModule<TimerManager>('TimerManager');
  * // 3 秒后触发一次
- * const id = timerMgr.addTimer(3, () => console.log('done'));
+ * const id = timerMgr.addTimer(3, () => Logger.info('TimerManager', 'done'));
  * // 每 1 秒触发，无限重复
  * timerMgr.addTimer(1, () => tick(), { repeat: -1 });
  * // 暂停
