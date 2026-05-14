@@ -43,6 +43,12 @@
 
 ## 运行日志
 
+### 2026-05-14 daily 二次规划
+
+- 当前 daily 分支已完成 InputManager，下一次规划不再重复输入抽象或已有模块单元测试拓展。
+- 本次候选继续聚焦“拓展框架能力边界”：CommandManager 可撤销命令队列、Save/Profile 存档槽位、ECS 插件 GameModule 生命周期桥接。
+- 推荐下一次执行“CommandManager 可撤销命令队列 MVP”：Framework 层提供命令执行、undo/redo、批处理、历史上限和可选事件广播；不接入 UI、编辑器、网络同步、持久化、Demo worktree 或跨模块大重构。
+
 ### 2026-05-14 daily 执行
 
 - 执行“InputManager 输入抽象模块 MVP”：新增 `InputDefs`、`IInputManager`、`InputManager`、Input 单测和 README，并更新 ServiceKey、模块注册表与训练进度。
