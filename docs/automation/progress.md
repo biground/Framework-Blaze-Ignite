@@ -43,6 +43,12 @@
 
 ## 运行日志
 
+### 2026-05-14 daily 规划
+
+- 当前基线已包含 DataManager 与 `packages/fbi-ecs`，本次规划继续优先“拓展框架能力边界”，不选择已有模块单元测试拓展。
+- 候选任务对比：InputManager 输入抽象 MVP 最适合无人值守执行；Save/Profile 存档槽位更依赖 DataManager 后续边界定义；ECS GameModule 桥接容易牵涉 package 与 core 的依赖方向。
+- 推荐下一次执行“InputManager 输入抽象模块 MVP”：Framework 层仅定义输入源策略、action/axis 绑定、帧状态快照与 EventManager 广播；不接入 Cocos、DOM、手势识别、UI 焦点或 Demo worktree。
+
 ### 2026-05-13 daily 二次规划
 
 - DataManager 已在当前 daily 分支完成，不再重复规划运行时数据模块。
