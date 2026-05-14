@@ -313,6 +313,66 @@ describe('TimerManager', () => {
             const id = timerMgr.addTimer(1, () => {});
             expect(timerMgr.resumeTimer(id)).toBe(false);
         });
+
+        test('pauseTimer 暂停期间 timeScale 变化不补算暂停时间', () => {
+            const cb = jest.fn();
+            const id = timerMgr.addTimer(2, cb);
+
+            timerMgr.onUpdate(0.5);
+            expect(timerMgr.pauseTimer(id)).toBe(true);
+
+            timerMgr.timeScale = 3;
+            timerMgr.onUpdate(10);
+
+            const pausedInfo = timerMgr.getTimerInfo(id);
+            expect(pausedInfo).not.toBeNull();
+            expect(pausedInfo!.elapsed).toBeCloseTo(0.5);
+            expect(cb).not.toHaveBeenCalled();
+
+            timerMgr.timeScale = 1;
+            expect(timerMgr.resumeTimer(id)).toBe(true);
+            timerMgr.onUpdate(1.4);
+            expect(cb).not.toHaveBeenCalled();
+
+            timerMgr.onUpdate(0.1);
+            expect(cb).toHaveBeenCalledTimes(1);
+        });
+
+        test('pauseTimer 后 removeTimer 移除不会被 resumeTimer 重新激活', () => {
+            const cb = jest.fn();
+            const id = timerMgr.addTimer(1, cb);
+
+            expect(timerMgr.pauseTimer(id)).toBe(true);
+            expect(timerMgr.removeTimer(id)).toBe(true);
+            expect(timerMgr.resumeTimer(id)).toBe(false);
+
+            timerMgr.onUpdate(2);
+
+            expect(cb).not.toHaveBeenCalled();
+            expect(timerMgr.hasTimer(id)).toBe(false);
+            expect(timerMgr.activeCount).toBe(0);
+        });
+
+        test('removeTimersByTag 移除已暂停标签定时器后不会被批量恢复', () => {
+            const cbCombat1 = jest.fn();
+            const cbCombat2 = jest.fn();
+            const cbUi = jest.fn();
+
+            timerMgr.addTimer(1, cbCombat1, { tag: 'combat' });
+            timerMgr.addTimer(1, cbCombat2, { tag: 'combat' });
+            timerMgr.addTimer(1, cbUi, { tag: 'ui' });
+
+            expect(timerMgr.pauseTimersByTag('combat')).toBe(2);
+            expect(timerMgr.removeTimersByTag('combat')).toBe(2);
+            expect(timerMgr.resumeTimersByTag('combat')).toBe(0);
+
+            timerMgr.onUpdate(1);
+
+            expect(cbCombat1).not.toHaveBeenCalled();
+            expect(cbCombat2).not.toHaveBeenCalled();
+            expect(cbUi).toHaveBeenCalledTimes(1);
+            expect(timerMgr.activeCount).toBe(0);
+        });
     });
 
     // ─── 时间缩放 ──────────────────────────────────────
