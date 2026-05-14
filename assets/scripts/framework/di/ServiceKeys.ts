@@ -12,6 +12,7 @@ import { ITimerManager } from '../interfaces/ITimerManager';
 import { ILocalizationManager } from '../interfaces/ILocalizationManager';
 import { IHotUpdateManager } from '../interfaces/IHotUpdateManager';
 import { IDataManager } from '../interfaces/IDataManager';
+import { IInputManager } from '../interfaces/IInputManager';
 import { Logger } from '../debug/Logger';
 import { DataTableManager } from '../datatable/DataTableManager';
 import { DebugManager } from '../debug/DebugManager';
@@ -23,6 +24,7 @@ import { IEntityFactory } from '../entity/EntityDefs';
 import { IDataTableParser } from '../datatable/DataTableDefs';
 import { IHotUpdateAdapter, IVersionComparator } from '../hotupdate/HotUpdateDefs';
 import { IDataStorage } from '../data/DataDefs';
+import { IInputSource } from '../input/InputDefs';
 
 /**
  * 框架模块 ServiceKey 定义
@@ -68,6 +70,8 @@ export const SERVICE_KEYS = {
     HotUpdateManager: new ServiceKey<IHotUpdateManager>('IHotUpdateManager'),
     /** 运行时数据管理器 */
     DataManager: new ServiceKey<IDataManager>('IDataManager'),
+    /** 输入管理器 */
+    InputManager: new ServiceKey<IInputManager>('IInputManager'),
     /** 日志模块（无独立接口，使用具体类） */
     Logger: new ServiceKey<Logger>('Logger'),
     /** 数据表管理器（无独立接口，使用具体类） */
@@ -95,4 +99,6 @@ export const SERVICE_KEYS = {
     VersionComparator: new ServiceKey<IVersionComparator>('IVersionComparator'),
     /** 运行时数据存储策略 */
     DataStorage: new ServiceKey<IDataStorage>('IDataStorage'),
+    /** Runtime 输入源策略 */
+    InputSource: new ServiceKey<IInputSource>('IInputSource'),
 } as const;

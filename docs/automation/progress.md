@@ -43,6 +43,12 @@
 
 ## 运行日志
 
+### 2026-05-14 daily 执行
+
+- 执行“InputManager 输入抽象模块 MVP”：新增 `InputDefs`、`IInputManager`、`InputManager`、Input 单测和 README，并更新 ServiceKey、模块注册表与训练进度。
+- 范围限制在 Framework 层输入抽象：Runtime 通过 `InputSnapshot` 或 `IInputSource` 提交最终帧状态，InputManager 负责 action pressed/down/released、axis 合成钳制和变化事件广播。
+- 未接入 Cocos、DOM、Demo worktree、UI 焦点、手势识别、重映射 UI、构建配置或新依赖；后续可在 Runtime 分支补平台适配层。
+
 ### 2026-05-14 daily 规划
 
 - 当前基线已包含 DataManager 与 `packages/fbi-ecs`，本次规划继续优先“拓展框架能力边界”，不选择已有模块单元测试拓展。
