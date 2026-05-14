@@ -18,6 +18,7 @@ GameEntry（框架入口）
   ├── ResourceManager（依赖 → EventManager, ObjectPool）
   ├── AudioManager（依赖 → ResourceManager）
   ├── DataTableManager（依赖 → ResourceManager）
+  ├── DataManager（依赖 → EventManager）
   ├── SceneManager（依赖 → ResourceManager, EventManager）
   ├── UIManager（依赖 → ResourceManager, EventManager, ObjectPool）
   ├── EntityManager（依赖 → ResourceManager, EventManager, ObjectPool）
@@ -47,7 +48,7 @@ GameEntry（框架入口）
 | Timer           | framework/timer/          | addTimer() / removeTimer() / removeAllTimers() / removeTimersByTag() / pauseTimer() / resumeTimer() / pauseAllTimers() / resumeAllTimers() / pauseTimersByTag() / resumeTimersByTag() / getTimerInfo() / hasTimer() / timeScale / activeCount | 无                          | ✅ 已完成 |
 | fbi-timer-heap  | packages/fbi-timer-heap/  | HeapTimerManager（ITimerManager 实现），MinHeap 数据结构；绝对到期时间 expireTime，无触发帧 O(1)，触发 O(k log n）                                                                                                                            | @fbi/core（peerDep）        | ✅ 已完成 |
 | fbi-timer-wheel | packages/fbi-timer-wheel/ | WheelTimerManager（ITimerManager 实现）；slot 数组 + tick 前进 + 多圈 remainingRounds，添加/触发 O(1)                                                                                                                                         | @fbi/core（peerDep）        | ✅ 已完成 |
-| Data            | framework/data/           | loadTable\<T\>() / getRow() / getAllRows()                                                                                                                                                                                                    | Resource                    | ⬜ 待开发 |
+| Data            | framework/data/           | setValue\<T\>() / getValue\<T\>() / hasValue() / removeValue() / clear() / exportSnapshot() / importSnapshot() / save() / load() / remove() / isDirty() / markSaved()                                                                        | Event                       | ✅ 已完成 |
 | i18n            | framework/i18n/           | t() / setLanguage() / getLanguage()                                                                                                                                                                                                           | Resource, Event             | ✅ 已完成 |
 | ActionFlow      | framework/actionflow/     | registerFlow() / startFlow() / cancelFlow() / pauseFlow() / resumeFlow() / restoreFlow() / registerStepFactory() / registerEventKey() / setStorage()                                                                                         | Event, Timer, UI, Scene     | ✅ 已完成 |
 | Debug           | framework/debug/          | Logger.info() / warn() / error() / DebugManager: registerDataSource() / unregisterDataSource() / collectAll() / getLastSnapshot() / getSnapshot() / setConfig() / getDataSource() | Logger; DataSource 可选依赖 GameModule, EventManager | ✅ 已完成 |
@@ -81,7 +82,7 @@ main 分支**不包含** runtime 实现，仅定义 framework 层策略接口（
 | 0 - 99     | 基础设施 | Logger, EventManager, TimerManager, ObjectPool          |
 | 100 - 199  | 核心服务 | ResourceManager, NetworkManager, FSM                    |
 | 200 - 299  | 业务框架 | UIManager, EntityManager, AudioManager, SceneManager    |
-| 300 - 399  | 上层逻辑 | ProcedureManager, DataTableManager, LocalizationManager |
+| 300 - 399  | 上层逻辑 | ProcedureManager, DataTableManager, DataManager, LocalizationManager |
 | 400+       | 调试工具 | DebugPanel                                              |
 
 ## 变更日志
@@ -110,3 +111,4 @@ main 分支**不包含** runtime 实现，仅定义 framework 层策略接口（
 | 2026-04-17 | i18n 模块完成（I18nDefs + I18nManager），多语言资源加载 + 动态语言切换 + 占位符替换 + 事件广播，测试全绿                                                        | 大圆   |
 | 2026-04-20 | HotUpdate 模块完成（HotUpdateDefs + HotUpdateManager + IHotUpdateManager + SemverComparator），两阶段检查 + 差量下载 + MD5 校验 + 回退机制 + Push/Pull 混合通知，36 个测试全绿 | 大圆   |
 | 2026-05-09 | ActionFlow 模块完成（ActionFlowDefs + ActionFlowManager + 9 个内置 Step），描述式行为流 + checkpoint/restore + exclusiveGroup/priority，ActionFlow 单测覆盖 | Codex |
+| 2026-05-13 | Data 模块完成 MVP（DataDefs + IDataManager + DataManager），运行时 path 读写 + 快照导入导出 + IDataStorage 策略注入 + dirty 标记 + EventManager 变更广播，18 个单元测试 | Codex |
