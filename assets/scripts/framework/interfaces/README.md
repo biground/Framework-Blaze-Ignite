@@ -20,6 +20,7 @@
 | `ILocalizationManager.ts` | LocalizationManager | 国际化         |
 | `IHotUpdateManager.ts`    | HotUpdateManager    | 热更新         |
 | `IActionFlowManager.ts`   | ActionFlowManager   | 行为流编排     |
+| `IInputManager.ts`        | InputManager        | 输入抽象       |
 
 ## 设计决策
 

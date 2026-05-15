@@ -12,6 +12,7 @@ GameEntry（框架入口）
   ├── EventManager（无依赖）
   ├── ObjectPool（无依赖）
   ├── TimerManager（无依赖）
+  ├── InputManager（可选依赖 → EventManager）
   ├── Logger（无依赖，其他所有模块可选依赖它）
   ├── FSM（依赖 → EventManager）
   ├── ProcedureManager（依赖 → FSM）
@@ -46,6 +47,7 @@ GameEntry（框架入口）
 | Scene           | framework/scene/          | setSceneLoader() / loadScene() / currentScene / isLoading                                                                                                                                                                                     | Event（@todo 事件广播）     | ✅ 已完成 |
 | HotUpdate       | framework/hotupdate/      | setAdapter() / setComparator() / setConfig() / checkForUpdate() / startUpdate() / applyUpdate() / getState() / getProgress() / getLocalVersion() / getRemoteVersion()                                                                        | Event, Logger               | ✅ 已完成 |
 | Timer           | framework/timer/          | addTimer() / removeTimer() / removeAllTimers() / removeTimersByTag() / pauseTimer() / resumeTimer() / pauseAllTimers() / resumeAllTimers() / pauseTimersByTag() / resumeTimersByTag() / getTimerInfo() / hasTimer() / timeScale / activeCount | 无                          | ✅ 已完成 |
+| Input           | framework/input/          | setInputSource() / setEventManager() / registerAction() / removeAction() / registerAxis() / removeAxis() / isButtonPressed() / isButtonHeld() / isButtonReleased() / isActionPressed() / isActionHeld() / isActionReleased() / getAxis() | Event（可选）               | ✅ 已完成 |
 | fbi-timer-heap  | packages/fbi-timer-heap/  | HeapTimerManager（ITimerManager 实现），MinHeap 数据结构；绝对到期时间 expireTime，无触发帧 O(1)，触发 O(k log n）                                                                                                                            | @fbi/core（peerDep）        | ✅ 已完成 |
 | fbi-timer-wheel | packages/fbi-timer-wheel/ | WheelTimerManager（ITimerManager 实现）；slot 数组 + tick 前进 + 多圈 remainingRounds，添加/触发 O(1)                                                                                                                                         | @fbi/core（peerDep）        | ✅ 已完成 |
 | Data            | framework/data/           | setValue\<T\>() / getValue\<T\>() / hasValue() / removeValue() / clear() / exportSnapshot() / importSnapshot() / save() / load() / remove() / isDirty() / markSaved()                                                                        | Event                       | ✅ 已完成 |
@@ -79,7 +81,7 @@ main 分支**不包含** runtime 实现，仅定义 framework 层策略接口（
 
 | 优先级范围 | 模块类型 | 说明                                                    |
 | ---------- | -------- | ------------------------------------------------------- |
-| 0 - 99     | 基础设施 | Logger, EventManager, TimerManager, ObjectPool          |
+| 0 - 99     | 基础设施 | Logger, EventManager, TimerManager, InputManager, ObjectPool |
 | 100 - 199  | 核心服务 | ResourceManager, NetworkManager, FSM                    |
 | 200 - 299  | 业务框架 | UIManager, EntityManager, AudioManager, SceneManager    |
 | 300 - 399  | 上层逻辑 | ProcedureManager, DataTableManager, DataManager, LocalizationManager |
@@ -112,3 +114,4 @@ main 分支**不包含** runtime 实现，仅定义 framework 层策略接口（
 | 2026-04-20 | HotUpdate 模块完成（HotUpdateDefs + HotUpdateManager + IHotUpdateManager + SemverComparator），两阶段检查 + 差量下载 + MD5 校验 + 回退机制 + Push/Pull 混合通知，36 个测试全绿 | 大圆   |
 | 2026-05-09 | ActionFlow 模块完成（ActionFlowDefs + ActionFlowManager + 9 个内置 Step），描述式行为流 + checkpoint/restore + exclusiveGroup/priority，ActionFlow 单测覆盖 | Codex |
 | 2026-05-13 | Data 模块完成 MVP（DataDefs + IDataManager + DataManager），运行时 path 读写 + 快照导入导出 + IDataStorage 策略注入 + dirty 标记 + EventManager 变更广播，18 个单元测试 | Codex |
+| 2026-05-15 | Input 模块完成 MVP（InputDefs + IInputManager + InputManager），输入源策略注入 + action/button/axis 状态 + 帧级边沿检测 + EventManager 变化广播，11 个单元测试 | Codex |

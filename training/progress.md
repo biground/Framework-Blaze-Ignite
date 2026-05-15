@@ -25,6 +25,7 @@
 | AudioManager（音频管理器）                  | ✅ 已完成 | 2026-04-13 | 88          | Week 4 Day 2；音量乘法链 + IAudioPlayer 策略注入，27 个测试                                                                                                               |
 | SceneManager（场景管理器）                  | ✅ 已完成 | 2026-04-14 | 90          | Week 4 Day 3；三层加载去重 + ISceneLoader 策略注入，15 个测试，Phase 2 最后模块                                                                                           |
 | TimerManager（定时器管理器）                | ✅ 已完成 | 2026-04-16 | 88          | Week 4 Day 8；mark-delete 遍历安全 + 溢出精度保留 + timeScale + tag 批量操作 + initialDelay，35 个测试                                                                    |
+| InputManager（输入管理器）                  | ✅ 已完成 | 2026-05-15 | -           | 自动化追加；纯 TS 输入抽象，支持 IInputSource 策略注入、action/button/axis 状态、帧级 pressed/released 和 EventManager 变化广播，11 个单元测试 |
 | fbi-timer-heap（最小堆定时器插件）      | ✅ 已完成 | 2026-04-16 | -           | MinHeap + HeapTimerManager，绝对到期时间 expireTime，无触发帧 O(1)，47 个测试                                                                                                           |
 | fbi-timer-wheel（时间轮定时器插件）    | ✅ 已完成 | 2026-04-16 | -           | WheelTimerManager，slot 数组 + tick 前进 + 整数 tick 计数 + epsilon 浮点修正 + 多圈 remainingRounds，39 个测试                                                                           |
 | DataTable（数据表）                         | ✅ 已完成 | 2026-04-17 | -           | Week 5 Day 1（补录）；泛型容器 + 双存储模式 + indexMap O(1) + IDataTableParser 策略注入                                                                                  |
@@ -95,6 +96,7 @@
 - [x] ✅ 时间轮定时器：slot 数组 + tick 前进 + 整数 tick 计数避免浮点漂移 + 多圈 remainingRounds + epsilon 修正 ceil 精度 + advance-first-then-process
 - [x] ✅ DataTable 数据表模式：泛型容器 DataTable\<T extends IDataRow\>、双存储模式（Map 随机查询 / Array 顺序遍历）、indexMap 空间换时间 O(1)、IDataTableParser 策略注入
 - [x] ✅ DataManager 运行时数据模式：点分 path 读写、快照深拷贝防引用泄漏、IDataStorage 策略注入、dirty 标记、通过 EventManager 广播变更
+- [x] ✅ InputManager 输入抽象模式：IInputSource 策略注入、button/action/axis 归一化、帧级 pressed/released 边沿检测、可选 EventManager 变化广播
 - [x] ✅ HotUpdate 热更新模式：两阶段版本检查（轻量版本号 + 完整清单）、MD5 差量计算、IHotUpdateAdapter 策略注入、SemverComparator 可替换、失败重试 + 回退机制、Push 事件 + Pull getter 混合通知
 - [x] ✅ ActionFlow 行为编排模式：描述式 FlowDefinition、StepFactory 扩展、checkpoint/restore、exclusiveGroup/priority 互斥队列、复合 Step 恢复边界
 
@@ -104,8 +106,8 @@
 
 ## 上次会话断点
 
-- 最后操作：自动化追加 — DataManager 运行时数据模块 MVP 完成，支持 path 读写、快照、存储策略、dirty 标记和变更事件 ✅
-- 下次继续：Phase 4 启动 — 综合 Demo 设计 + Data/ActionFlow 实战接入 + 面试冲刺
+- 最后操作：自动化追加 — InputManager 输入抽象模块 MVP 完成，支持 IInputSource 策略注入、action/button/axis 状态、帧级边沿检测和输入变化事件 ✅
+- 下次继续：Phase 4 启动 — 综合 Demo 设计 + Input/Data/ActionFlow 实战接入 + 面试冲刺
 - 未完成事项：无
-- 当日成就：DataManager（运行时动态数据、IDataStorage、dirty、DataEvents.Changed）完成并补 Data 单测
-- 更新日期：2026-05-13
+- 当日成就：InputManager（输入源策略、Action 绑定、Axis 死区、InputEvents）完成并补 Input 单测
+- 更新日期：2026-05-15

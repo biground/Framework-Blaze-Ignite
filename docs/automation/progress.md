@@ -32,12 +32,12 @@
 
 ## 下一次建议
 
-下一次建议执行“InputManager 输入抽象模块 MVP”：
+下一次建议执行“综合 Demo 输入接入清单”：
 
-1. 先定义 `IInputManager`、`InputDefs` 和输入源策略接口，保持 Framework 纯 TypeScript。
-2. 实现按帧更新的 action/button/axis 状态归一化，并通过 `EventManager` 广播输入变化事件。
-3. 范围限制在绑定注册、状态查询、帧级边沿检测和策略注入，不接入 Runtime/Demo，不做手势、UI 焦点或复杂重绑定界面。
-4. 验证以新模块单测、`npm test -- tests/input` 和 `npm run lint` 为主；这不是已有单元测试扩写，而是新能力的验收。
+1. 只做文档和验收清单，明确 Demo 需要展示的 Input/Data/ActionFlow 协作场景。
+2. 不修改 demo worktree、不接入 Cocos Runtime、不扩展 InputManager API。
+3. 重点产出可 review 的 Demo 输入动作表、模块协作图和最小测试/验收步骤。
+4. 验证以 Markdown diff、链接路径检查和 `git diff --check` 为主。
 
 ## 运行日志
 
@@ -46,6 +46,12 @@
 - 本次只做规划并生成交接包；`git fetch origin main` 成功，基于 `origin/main` 创建 `codex/daily/2026-05-15`。
 - 候选任务继续优先“拓展框架能力边界”：InputManager 输入抽象、SaveProfile 存档槽管理、Command/Undo 命令历史。
 - 推荐执行“InputManager 输入抽象模块 MVP”：它补齐 Runtime 输入到框架语义的关键边界，影响范围清晰，适合无人值守实现；不选择 SaveProfile 是因为容易与刚完成的 DataManager 扩大耦合，不选择 Command/Undo 是因为更偏上层业务工具且验收场景不如输入模块直接。
+
+### 2026-05-15 daily 执行
+
+- 执行“InputManager 输入抽象模块 MVP”：新增 `InputDefs`、`IInputManager`、`InputManager`、Input README 和 11 个单元测试，并更新 ServiceKey、模块注册表与训练进度。
+- 范围限制在 Framework 纯 TypeScript 输入抽象：`IInputSource` 策略注入、button/action/axis 状态、帧级 pressed/released、axis 死区和可选 `EventManager` 输入变化广播；未接入 Cocos、DOM、Runtime、Demo、手势、UI 焦点或配置持久化。
+- 验证重点：`npm test -- tests/input`、`npm test -- tests/event tests/input`、`npm run lint`、`git diff --check` 均通过；后续人工 review 可重点看 Runtime 边界、事件 payload 是否稳定、重复 action 覆盖语义和 axis 死区语义。
 
 ### 2026-05-13 daily 二次规划
 
