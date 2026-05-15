@@ -32,16 +32,20 @@
 
 ## 下一次建议
 
-建议首次自动化只做只读巡检：
+下一次建议执行“InputManager 输入抽象模块 MVP”：
 
-1. 读取项目规则和自动化文件。
-2. 检查 `docs/module-registry.md` 与 `training/progress.md` 的状态差异。
-3. 扫描 `console.*`、`any`、缺少 public API 中文 JSDoc 的位置。
-4. 只生成报告并更新本文件，不修改源码。
-
-这样可以先验证 Codex 的判断能力，再开放代码修改权限。
+1. 先定义 `IInputManager`、`InputDefs` 和输入源策略接口，保持 Framework 纯 TypeScript。
+2. 实现按帧更新的 action/button/axis 状态归一化，并通过 `EventManager` 广播输入变化事件。
+3. 范围限制在绑定注册、状态查询、帧级边沿检测和策略注入，不接入 Runtime/Demo，不做手势、UI 焦点或复杂重绑定界面。
+4. 验证以新模块单测、`npm test -- tests/input` 和 `npm run lint` 为主；这不是已有单元测试扩写，而是新能力的验收。
 
 ## 运行日志
+
+### 2026-05-15 daily 规划
+
+- 本次只做规划并生成交接包；`git fetch origin main` 成功，基于 `origin/main` 创建 `codex/daily/2026-05-15`。
+- 候选任务继续优先“拓展框架能力边界”：InputManager 输入抽象、SaveProfile 存档槽管理、Command/Undo 命令历史。
+- 推荐执行“InputManager 输入抽象模块 MVP”：它补齐 Runtime 输入到框架语义的关键边界，影响范围清晰，适合无人值守实现；不选择 SaveProfile 是因为容易与刚完成的 DataManager 扩大耦合，不选择 Command/Undo 是因为更偏上层业务工具且验收场景不如输入模块直接。
 
 ### 2026-05-13 daily 二次规划
 
