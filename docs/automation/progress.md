@@ -43,6 +43,13 @@
 
 ## 运行日志
 
+### 2026-05-17 daily 规划
+
+- 本次规划继续优先“拓展框架能力边界”，不选择已有单元测试拓展类任务。
+- 自动化记忆显示 2026-05-15 已生成过 InputManager 输入抽象交接包，本次不重复选择该任务。
+- 候选聚焦 InputManager 输入抽象、SaveProfileManager 存档槽位、RuntimeCapabilityRegistry 运行时能力登记。
+- 推荐下一次执行“SaveProfileManager 存档槽位模块 MVP”：在 DataManager 之上提供存档槽位、元数据、保存/加载/删除/列表能力；范围限制在 Framework 纯 TypeScript、策略存储和 fake storage 单测，不做云存档、加密压缩、版本迁移、账号系统或 Demo 接入。
+
 ### 2026-05-13 daily 二次规划
 
 - DataManager 已在当前 daily 分支完成，不再重复规划运行时数据模块。
