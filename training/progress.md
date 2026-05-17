@@ -3,7 +3,7 @@
 ## 基本信息
 
 - 开始日期：2026-03-23
-- 当前日期：2026-05-13
+- 当前日期：2026-05-17
 - 当前周次：Week 5 / 8
 - 总完成度：80%
 
@@ -29,6 +29,7 @@
 | fbi-timer-wheel（时间轮定时器插件）    | ✅ 已完成 | 2026-04-16 | -           | WheelTimerManager，slot 数组 + tick 前进 + 整数 tick 计数 + epsilon 浮点修正 + 多圈 remainingRounds，39 个测试                                                                           |
 | DataTable（数据表）                         | ✅ 已完成 | 2026-04-17 | -           | Week 5 Day 1（补录）；泛型容器 + 双存储模式 + indexMap O(1) + IDataTableParser 策略注入                                                                                  |
 | DataManager（运行时数据管理器）             | ✅ 已完成 | 2026-05-13 | -           | 自动化追加；path 读写 + 快照导入导出 + IDataStorage 策略注入 + dirty 标记 + EventManager 变更广播，18 个单元测试                                                          |
+| SaveProfileManager（存档槽位管理器）        | ✅ 已完成 | 2026-05-17 | -           | 自动化追加；多存档槽位 + 元数据 + active profile + DataManager 快照保存读取 + ISaveProfileStorage 策略注入，13 个单元测试                                                 |
 | LocalizationManager（多语言管理器）         | ✅ 已完成 | 2026-04-18 | -           | Week 5 Day 1（补录）；多语言管理 + ILocalizationLoader 策略注入                                                                                                          |
 | Logger（日志管理器）                        | ✅ 已完成 | 2026-04-15 | 93          | Week 4 Day 4-5；基础 19 测 + 增强 48 测（ILogOutput/Tag 过滤/时间戳/堆栈/Ring Buffer/颜色/time-timeEnd/GFC_DEBUG 裁剪）；全框架 Logger 集成（~96 调试日志 + 46 错误日志） |
 | BenchmarkRunner（性能基准测试）            | ✅ 已完成 | 2026-04-14 | 82          | Week 4 Day 6；预热+计时+统计（avg/min/max/p95/p99/stddev/opsPerSec）+Markdown报告；3个基准测试 |
@@ -95,6 +96,7 @@
 - [x] ✅ 时间轮定时器：slot 数组 + tick 前进 + 整数 tick 计数避免浮点漂移 + 多圈 remainingRounds + epsilon 修正 ceil 精度 + advance-first-then-process
 - [x] ✅ DataTable 数据表模式：泛型容器 DataTable\<T extends IDataRow\>、双存储模式（Map 随机查询 / Array 顺序遍历）、indexMap 空间换时间 O(1)、IDataTableParser 策略注入
 - [x] ✅ DataManager 运行时数据模式：点分 path 读写、快照深拷贝防引用泄漏、IDataStorage 策略注入、dirty 标记、通过 EventManager 广播变更
+- [x] ✅ SaveProfile 存档槽位模式：在 DataManager 快照之上组织多槽位、元数据、active profile、ISaveProfileStorage 策略注入和槽位事件
 - [x] ✅ HotUpdate 热更新模式：两阶段版本检查（轻量版本号 + 完整清单）、MD5 差量计算、IHotUpdateAdapter 策略注入、SemverComparator 可替换、失败重试 + 回退机制、Push 事件 + Pull getter 混合通知
 - [x] ✅ ActionFlow 行为编排模式：描述式 FlowDefinition、StepFactory 扩展、checkpoint/restore、exclusiveGroup/priority 互斥队列、复合 Step 恢复边界
 
@@ -104,8 +106,8 @@
 
 ## 上次会话断点
 
-- 最后操作：自动化追加 — DataManager 运行时数据模块 MVP 完成，支持 path 读写、快照、存储策略、dirty 标记和变更事件 ✅
-- 下次继续：Phase 4 启动 — 综合 Demo 设计 + Data/ActionFlow 实战接入 + 面试冲刺
+- 最后操作：自动化追加 — SaveProfileManager 存档槽位模块 MVP 完成，支持多槽位、元数据、active profile、DataManager 快照保存读取和槽位事件 ✅
+- 下次继续：Phase 4 启动 — 综合 Demo 设计 + Data/SaveProfile/ActionFlow 实战接入 + 面试冲刺
 - 未完成事项：无
-- 当日成就：DataManager（运行时动态数据、IDataStorage、dirty、DataEvents.Changed）完成并补 Data 单测
-- 更新日期：2026-05-13
+- 当日成就：SaveProfileManager（存档槽位、ISaveProfileStorage、active profile、SaveProfileEvents）完成并补 SaveProfile 单测
+- 更新日期：2026-05-17

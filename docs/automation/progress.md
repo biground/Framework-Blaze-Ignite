@@ -43,6 +43,12 @@
 
 ## 运行日志
 
+### 2026-05-17 daily 执行
+
+- 执行“SaveProfileManager 存档槽位模块 MVP”：新增 `SaveProfileDefs`、`ISaveProfileManager`、`SaveProfileManager`、SaveProfile 单测和 README，并更新 ServiceKey、模块注册表与训练进度。
+- 范围限制在 Framework 纯 TypeScript、DataManager 快照编排、`ISaveProfileStorage` 策略注入、active profile 和关键槽位事件；未引入真实 runtime 存储、schema 迁移、云存档、账号系统、加密压缩或 demo worktree 改动。
+- 验证重点：`npm test -- tests/save`、`npm run lint` 和规则扫描；后续人工 review 重点检查 DataManager 边界、active profile 删除语义和并发拒绝策略是否符合预期。
+
 ### 2026-05-17 daily 规划
 
 - 本次规划继续优先“拓展框架能力边界”，不选择已有单元测试拓展类任务。

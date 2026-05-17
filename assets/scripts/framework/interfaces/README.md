@@ -20,6 +20,8 @@
 | `ILocalizationManager.ts` | LocalizationManager | 国际化         |
 | `IHotUpdateManager.ts`    | HotUpdateManager    | 热更新         |
 | `IActionFlowManager.ts`   | ActionFlowManager   | 行为流编排     |
+| `IDataManager.ts`         | DataManager         | 运行时数据     |
+| `ISaveProfileManager.ts`  | SaveProfileManager  | 存档槽位管理   |
 
 ## 设计决策
 
