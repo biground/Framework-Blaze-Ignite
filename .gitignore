@@ -33,6 +33,9 @@ coverage/
 *.log
 npm-debug.log*
 
+# ===== 本地自动化上下文 =====
+docs/automation/
+
 # ===== 本地环境变量 =====
 .env
 .worktrees/
